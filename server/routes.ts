@@ -123,6 +123,37 @@ async function seedDatabase() {
     for (const q of questions) {
       await storage.createQuestion(q);
     }
+
+    const additionalQuestions = [
+      {
+        category: "Data Migration & Strategy",
+        question: "Can you walk us through the specific phases of a data migration exercise?",
+        strategy: "Use the 'Profiling, Mapping, ETL, and Reconciliation' framework mentioned in the JD.",
+        sampleAnswer: "I follow a four-phase approach: 1. Profiling (analyzing source data for quality and variance across the 22 schools), 2. Mapping (defining how source fields align with the unified database), 3. ETL (Extract, Transform, and Load using automated scripts), and 4. Reconciliation (auditing the destination data against the source to ensure 100% integrity)."
+      },
+      {
+        category: "Architecture & Technical Operations",
+        question: "Why do you recommend a Hub-and-Spoke architecture for ESF?",
+        strategy: "Focus on the 'Single Source of Truth' and 'Interoperability'.",
+        sampleAnswer: "A Hub-and-Spoke model is ideal for ESF because the 'Hub' (unified database) acts as the Single Source of Truth for foundational student/staff data, while the 'Spokes' (APIs) allow for seamless interoperability with school-specific applications. This ensures that downstream systems stay synchronized without being tightly coupled to the core database."
+      },
+      {
+        category: "Soft Skills & Culture",
+        question: "Give an example of a time you handled a difficult stakeholder using the STAR method.",
+        strategy: "Situation, Task, Action, Result. Highlight the 'Transformation Partner' mindset.",
+        sampleAnswer: "Situation: During a migration at Coforge, a school principal was concerned about data downtime. Task: I needed to reassure them while maintaining the project timeline. Action: I used the 'Bridge Technique'—explaining the 'Why' (data quality) before the 'How' (ETL cycles). Result: By providing technical clarity, I gained their trust, and the migration was completed with zero complaints from their staff."
+      },
+      {
+        category: "Architecture & Technical Operations",
+        question: "How do you ensure data flows reliably to downstream systems?",
+        strategy: "Mention 'Downstream Flow' and 'SQL Optimization'.",
+        sampleAnswer: "I oversee the architecture with a focus on 'Downstream Flow'. By implementing robust integration layers and optimized SQL views, I ensure that data consumed by school functionalities (like reporting or parent portals) is always accurate and performant. Regular data audits act as the final gate to maintain strict privacy standards."
+      }
+    ];
+
+    for (const q of additionalQuestions) {
+      await storage.createQuestion(q);
+    }
   }
 
   const existingTips = await storage.getTips();
